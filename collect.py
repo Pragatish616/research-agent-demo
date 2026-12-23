@@ -29,7 +29,13 @@ def _clean_text(raw: str | None) -> str:
         return ""
     unescaped = html.unescape(raw)
     without_tags = re.sub(r"<[^>]+>", " ", unescaped)
-    return re.sub(r"\s+", " ", without_tags).strip()
+    cleaned = re.sub(r"\s+", " ", without_tags).strip()
+    cleaned = re.sub(
+        r"(?:Article URL:\s*\S+\s+)?Comments URL:\s*\S+\s+Points:\s*\d+\s+#\s*Comments:\s*\d+",
+        "",
+        cleaned,
+    )
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def _format_utc(dt: datetime) -> str:
@@ -53,16 +59,29 @@ def _parse_datetime(value: Any) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
+def _all_words_match(text: str, topic: str) -> bool:
+    text_lower = text.lower()
+    words = topic.lower().split()
+    return bool(words) and all(
+        re.search(rf"\b{re.escape(word)}s?\b", text_lower) for word in words
+    )
+
+
 def _match_topic(title: str, topics: list[str]) -> str | None:
     title_lower = title.lower()
     for topic in topics:
         if topic.lower() in title_lower:
             return topic
     for topic in topics:
-        for word in topic.split():
-            if re.search(rf"\b{re.escape(word.lower())}\b", title_lower):
-                return topic
+        if _all_words_match(title_lower, topic):
+            return topic
     return None
+
+
+def _rss_source_name(feed_url: str, feed_title: str | None) -> str:
+    if "hnrss.org" in feed_url.lower() or "hacker news" in (feed_title or "").lower():
+        return "Hacker News RSS"
+    return "RSS"
 
 
 def _parse_feed_url(url: str) -> feedparser.FeedParserDict:
@@ -139,6 +158,9 @@ def from_hackernews(topic: str) -> list[dict[str, str]]:
             link = f"https://news.ycombinator.com/item?id={hit['objectID']}"
         if not title or not link:
             continue
+        text = _clean_text(hit.get("story_text"))
+        if not _all_words_match(f"{title} {text}", topic):
+            continue
         items.append(
             {
                 "topic": topic,
@@ -146,7 +168,7 @@ def from_hackernews(topic: str) -> list[dict[str, str]]:
                 "url": link,
                 "source": "Hacker News",
                 "published": _format_utc(published_dt),
-                "text": _clean_text(hit.get("story_text")),
+                "text": text,
             }
         )
     return items
@@ -158,7 +180,7 @@ def from_rss(feed_url: str) -> list[dict[str, str]]:
     feed = _parse_feed_url(feed_url)
     if getattr(feed, "bozo", False) and not feed.entries:
         raise ValueError(f"Failed to parse RSS feed: {feed_url}")
-    source_name = _clean_text(feed.feed.get("title")) or "RSS"
+    source_name = _rss_source_name(feed_url, _clean_text(feed.feed.get("title")))
 
     items: list[dict[str, str]] = []
     for entry in feed.entries:

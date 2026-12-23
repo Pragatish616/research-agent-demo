@@ -17,20 +17,21 @@ Every morning: collect articles, remove repeats, pick the best, summarise, send 
 Edit only your own files. This avoids merge conflicts. If your branches have other names, use those.
 
 ## Shared setup (do this together first, on `main`)
-- [ ] 1. Add `requirements.txt`:
+- [x] 1. Add `requirements.txt`:
 ```text
 requests
 feedparser
 pyyaml
 ```
-- [ ] 2. Add `.gitignore`:
+- [x] 2. Add `.gitignore`:
 ```text
 .env
 __pycache__/
 items.json
 ```
-- [ ] 3. Add `sample_items.json` with 5 entries in the handoff format below.
-- [ ] 4. Commit and push to `main`, then bring it into both branches:
+- [x] 3. Add `sample_items.json` with 5 entries in the handoff format below.
+- [x] 4. Commit and push to `main`, then bring it into both branches:
+*(Added on `dheeraj` after PR #1 and PR #2 merged; open a PR to `main`, then merge `main` into `pragatish`.)*
 ```bash
 git checkout dheeraj
 git merge main
