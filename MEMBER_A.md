@@ -13,10 +13,10 @@ pip install -r requirements.txt
 ## Tasks in order
 
 ### 0. Prerequisite: Shared setup on `main`
-- [ ] Add `requirements.txt` (`requests`, `feedparser`, `pyyaml`)
-- [ ] Add `.gitignore` (`.env`, `__pycache__/`, `items.json`)
-- [ ] Add `sample_items.json` with 5 entries in the handoff format
-- [ ] Commit & push to `main`, then merge `main` into `dheeraj` (and `pragatish`)
+- [x] Add `requirements.txt` (`requests`, `feedparser`, `pyyaml`)
+- [x] Add `.gitignore` (`.env`, `__pycache__/`, `items.json`)
+- [x] Add `sample_items.json` with 5 entries in the handoff format
+- [x] Commit & push to `dheeraj` (ready to PR into `main`, then Member B merges `main` into `pragatish`)
 - [x] Install `requests`, `feedparser`, `pyyaml` (run `pip install -r requirements.txt` once shared setup is merged from `main`)
 
 ### 1. `config.yaml`

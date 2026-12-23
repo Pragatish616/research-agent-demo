@@ -1,0 +1,42 @@
+[
+  {
+    "topic": "inference latency",
+    "title": "PipeKV: Low-Latency Inference for Flow-Matching Robot Policies via Progressive KV Refresh",
+    "url": "https://arxiv.org/abs/2612.37657v1",
+    "source": "arXiv",
+    "published": "2026-12-22T18:25:03Z",
+    "text": "Real-time robotic manipulation requires rapid action updates, yet the inference latency of vision-language-action (VLA) policies and world-action models (WAMs) constrains closed-loop responsiveness. To address this limitation, we propose PipeKV, a progressive KV refresh framework for robotic policies built on a decoupled architecture comprising a conditional backbone and an action expert, where conditioning information is conveyed through layer-wise key-value (KV) caches. PipeKV leverages historical KV caches to initiate the action expert before the current observation has been fully encoded, while progressively incorporating KV caches from the current observation, thereby overlapping observation encoding with multi-step action generation. To mitigate the conditional distribution shift between training with exclusively current-observation KV caches and inference with a mixture of historical and current-observation KV caches, we further construct temporally paired observations and generate stage-dependent mixed-KV conditioning. PipeKV achieves task success rates of 96.45% on LIBERO with $π_{0.5}$ and 91.06% on RoboTwin 2.0 with Fast-WAM, while maintaining performance comparable to the corresponding baselines. Notably, it also reduces inference time by 27.9% and 26.6%, respectively. Real-robot experiments further demonstrate the feasibility of deploying PipeKV on physical robots, its ability to adapt in closed loop to target-location changes, and its improved task success rates over the corresponding baselines in highly dynamic environments."
+  },
+  {
+    "topic": "inference latency",
+    "title": "HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent",
+    "url": "https://arxiv.org/abs/2612.37194v1",
+    "source": "arXiv",
+    "published": "2026-12-22T14:41:12Z",
+    "text": "On long-horizon tasks, large language model (LLM) agents solve complex workflows across many turns, but high inference latency and cost motivate transferring this capability from large models to smaller models. On-policy distillation (OPD) performs well in this setting by feeding a student's context to a teacher for dense token-level supervision. OPD faces two limitations: (i) unconditional alignment with the teacher restricts exploration and copies redundant habits; and (ii) forward teacher distributions from the student's partial context can be inaccurate and propagate errors during on-policy training. To address both issues, we propose hindsight-informed on-policy distillation (HI-OPD), which pairs standard OPD supervision as an imitation term with calibrated turn-level hindsight credit from the teacher based on the complete trajectory and outcome as a progress term and balances them through a dynamic imitation weight. In the early stage of training, the imitation term dominates so the student improves by imitating the teacher; as the student grows stronger and samples effective actions more frequently, the imitation weight reduces imitation and the progress term takes the lead. Building on the more reliable supervision provided by the teacher from complete trajectory information, the dynamic imitation weight of HI-OPD improves the student's basic capability while preserving its own exploration space. Across Qwen3-0.6B, 1.7B, and 4B on ALFWorld, WebShop, and ScienceWorld, HI-OPD outperforms reinforcement learning (RL) and OPD baselines overall and surpasses the 30B teacher across all three benchmarks at 4B. Ablations and analyses further verify its effectiveness."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes",
+    "url": "https://arxiv.org/abs/2612.36934v1",
+    "source": "arXiv",
+    "published": "2026-12-22T12:40:11Z",
+    "text": "Long-context LLM serving keeps the key-value (KV) caches of inactive sessions in host memory and reloads them into the GPU when a session returns. On PCIe-attached GPU servers this reload now dominates the request. On an 8-GPU Blackwell B300 node it takes 64-95% of time-to-first-token (TTFT), because per-GPU compute has grown 18x over four generations while the host link has grown 4x. A reload uses only its own GPU's link, and the links of the other GPUs are idle most of the time. Relaying a transfer through those links is known, but existing multipath systems plateau at 245 GB/s of the 442 GB/s available. We show that the limit is the host memory system: with the pinned cache on one socket, that socket's DRAM, and not the interconnect, sets the rate. Reads and writes share that memory, so background offloads slow latency-critical reloads. We present Sluice, which treats host memory as the resource to schedule. Sluice splits the pinned KV pool across sockets, reads every part over links local to its socket, and lets reloads go before offloads. It runs inside the KV management layer, the only layer that both allocates the memory and knows which transfers a user is waiting for. Sluice reaches 428 GB/s, 97% of what eight links can carry. With eight engines replaying multi-turn sessions at the arrival times of a production trace, it lowers the median TTFT of reloading requests by 4.3-4.4x over direct transfers and by 1.48-1.86x over a relay that ignores placement. The same mechanisms lower the cold-start TTFT of on-demand model loading by 6.2-6.7x."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "When Does Waiting Save Energy in Interactive LLM Serving?",
+    "url": "https://arxiv.org/abs/2612.36686v1",
+    "source": "arXiv",
+    "published": "2026-12-22T09:59:50Z",
+    "text": "An LLM gateway can protect ongoing replies from a long prompt by sending it to an idle GPU. But doing so on every rejection can spread light traffic across the pool. When does it pay to wait? Observable Slack Reservation (OSR) uses token receipt times to estimate how much delay each stream can absorb and dispatch order to check prompts still awaiting a first token. If no busy replica qualifies, OSR can wait briefly and check again before using an idle GPU. We varied admission and waiting independently. On six Qwen windows at load 0.5 on four A800s, replacing a concurrency cap of 16 with resident checks cost 40.45 Wh more per replay with immediate idle dispatch but saved 42.14 Wh with waiting. This reversal held in all 18 four-arm blocks spanning two caps, nine trace starts and loads of 0.3 and 0.5. With equal waiting allowances on the Conversation trace at load 0.5, OSR saved 6.46% on Qwen and 7.36% on Llama over the cap of 16 on four A800s. On eight A800s with twice the target work, within-pool savings were 10.88% and 7.77%. In all 21 pairs, a larger fraction of each class met both latency targets. Against a phase-count rule at load 0.5, OSR saved energy in 15 of 18 pairs but increased interactive p99 time to first token in all 18, by 72 ms on average. At load 0.7 on four GPUs, Llama used 0.45% more energy under OSR than under the cap of 16."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Inference in Netflix's Model Serving: From Classical ML to LLMs",
+    "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1",
+    "source": "Hacker News",
+    "published": "2026-12-22T12:40:56Z",
+    "text": ""
+  }
+]
