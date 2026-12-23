@@ -1,0 +1,378 @@
+[
+  {
+    "topic": "inference latency",
+    "title": "PipeKV: Low-Latency Inference for Flow-Matching Robot Policies via Progressive KV Refresh",
+    "url": "https://arxiv.org/abs/2612.37657v1",
+    "source": "arXiv",
+    "published": "2026-12-22T18:25:03Z",
+    "text": "Real-time robotic manipulation requires rapid action updates, yet the inference latency of vision-language-action (VLA) policies and world-action models (WAMs) constrains closed-loop responsiveness. To address this limitation, we propose PipeKV, a progressive KV refresh framework for robotic policies built on a decoupled architecture comprising a conditional backbone and an action expert, where conditioning information is conveyed through layer-wise key-value (KV) caches. PipeKV leverages historical KV caches to initiate the action expert before the current observation has been fully encoded, while progressively incorporating KV caches from the current observation, thereby overlapping observation encoding with multi-step action generation. To mitigate the conditional distribution shift between training with exclusively current-observation KV caches and inference with a mixture of historical and current-observation KV caches, we further construct temporally paired observations and generate stage-dependent mixed-KV conditioning. PipeKV achieves task success rates of 96.45% on LIBERO with $π_{0.5}$ and 91.06% on RoboTwin 2.0 with Fast-WAM, while maintaining performance comparable to the corresponding baselines. Notably, it also reduces inference time by 27.9% and 26.6%, respectively. Real-robot experiments further demonstrate the feasibility of deploying PipeKV on physical robots, its ability to adapt in closed loop to target-location changes, and its improved task success rates over the corresponding baselines in highly dynamic environments."
+  },
+  {
+    "topic": "inference latency",
+    "title": "HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent",
+    "url": "https://arxiv.org/abs/2612.37194v1",
+    "source": "arXiv",
+    "published": "2026-12-22T14:41:12Z",
+    "text": "On long-horizon tasks, large language model (LLM) agents solve complex workflows across many turns, but high inference latency and cost motivate transferring this capability from large models to smaller models. On-policy distillation (OPD) performs well in this setting by feeding a student's context to a teacher for dense token-level supervision. OPD faces two limitations: (i) unconditional alignment with the teacher restricts exploration and copies redundant habits; and (ii) forward teacher distributions from the student's partial context can be inaccurate and propagate errors during on-policy training. To address both issues, we propose hindsight-informed on-policy distillation (HI-OPD), which pairs standard OPD supervision as an imitation term with calibrated turn-level hindsight credit from the teacher based on the complete trajectory and outcome as a progress term and balances them through a dynamic imitation weight. In the early stage of training, the imitation term dominates so the student improves by imitating the teacher; as the student grows stronger and samples effective actions more frequently, the imitation weight reduces imitation and the progress term takes the lead. Building on the more reliable supervision provided by the teacher from complete trajectory information, the dynamic imitation weight of HI-OPD improves the student's basic capability while preserving its own exploration space. Across Qwen3-0.6B, 1.7B, and 4B on ALFWorld, WebShop, and ScienceWorld, HI-OPD outperforms reinforcement learning (RL) and OPD baselines overall and surpasses the 30B teacher across all three benchmarks at 4B. Ablations and analyses further verify its effectiveness."
+  },
+  {
+    "topic": "inference latency",
+    "title": "CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models",
+    "url": "https://arxiv.org/abs/2612.36925v1",
+    "source": "arXiv",
+    "published": "2026-12-22T12:35:15Z",
+    "text": "World-Action Models (WAMs) integrate world prediction with action generation, but iterative sampling increases inference latency during closed-loop control. In this paper, we focus on the sequential formulation, which first predicts future videos and then generates actions conditioned on them, rather than jointly sampling both modalities. Distribution Matching Distillation (DMD) offers a way to accelerate both stages by training few-step generators with distribution-level supervision. However, a direct branch-wise DMD adaptation that retains ground-truth video conditioning for action matching introduces a mismatch with the student-generated futures used at inference. Moreover, video distribution matching alone provides no explicit action-level feedback for updating the predicted futures. To address these issues, we propose CoRe-WAM, a framework that combines Condition-Aligned Distribution Matching Distillation (CA-DMD) with Recurrent Action Refinement (RAR). CA-DMD shares the same student-generated future across the action sampler and both the teacher and fake action score models. A vector-Jacobian product (VJP) further propagates the action distribution-matching gradient through the action sampler to the video generator, incorporating downstream action feedback alongside video distribution matching. During inference, RAR constructs a proposal from the final action latent of the preceding chunk and refines the noise-perturbed proposal under the current video prediction. Experiments on RoboTwin 2.0, LIBERO, and LIBERO-Plus demonstrate competitive manipulation performance with significantly reduced inference latency. On RoboTwin 2.0, our method reduces the mean inference latency per recurrent chunk from 5443.70 ms for the original LingBot-VA teacher to 281.38 ms on an NVIDIA PRO 6000 GPU, yielding a $19.35\\times$ speedup. Code: https://github.com/feiyangfu/CoRe-WAM"
+  },
+  {
+    "topic": "inference latency",
+    "title": "TempoWiMAE: Self-Supervised Spatiotemporal Representation Learning for Wireless Channels",
+    "url": "https://arxiv.org/abs/2612.36836v1",
+    "source": "arXiv",
+    "published": "2026-12-22T11:34:54Z",
+    "text": "We present TempoWiMAE, a self-supervised foundation model for dynamic channel state information (CSI), designed to capture the temporal evolution and spatial structure of wireless channels through bias-factored space-time attention, geometry-aware tubelet tokenization, and channel dynamics-aware pretraining. The proposed attention bias alternates temporal and spatial-frequency attention across Transformer layers, enabling a controlled comparison with joint attention under identical parameterization. Geometry-aware tokenization preserves local phase relationships across antenna dimensions, while the proposed pretraining loss encourages the encoder to capture temporal channel correlations and persistent propagation characteristics. Our ablations show that the benefits of factored attention are most pronounced when prediction crosses a temporal-token boundary, with complementary gains from factored positional encoding and temporal masking. Under matched pretraining, TempoWiMAE reduces normalized mean-squared error (NMSE) by 48-86% in channel estimation and 39-97% in channel prediction compared with external pretrained baselines. Cross-frequency beam prediction Top-1 accuracy improves by up to 7.3% (relative), and localization error drops by up to 25%. Across all tasks, inference latency is 70-91% lower than that of the more computationally demanding baseline. The learned representations further generalize to unseen propagation environments, antenna configurations, and temporal sampling intervals without encoder fine-tuning."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Grounding Visual Evidence for Long-Range Language-Conditioned Navigation",
+    "url": "https://arxiv.org/abs/2612.36646v1",
+    "source": "arXiv",
+    "published": "2026-12-22T09:40:32Z",
+    "text": "Long-range language-conditioned visual navigation (LCVN) requires embodied agents to follow natural-language instructions across environments spanning hundreds of meters. Topology-based LCVN relies on visual appearance for target retrieval, map construction, and navigation, but appearance becomes an unreliable proxy for task relevance at long range: similar landmarks confuse retrieval, visually redundant observations can be instruction-critical, and appearance variation causes waypoint errors to accumulate. We present GRONav, a unified grounded topology-based navigation framework that makes visual evidence decision-specific: retrieval is grounded in action and trajectory context, map compression in semantic composition, and navigation in geometric structure distilled from monocular depth. Experiments in CARLA and on a real quadrupedal robot demonstrate consistent gains in retrieval accuracy, navigation success, and robustness over strong baselines, while maintaining the lowest inference latency. GRONav achieves 91.7% target retrieval accuracy, reduces topology size by 68.0%, and improves real-world navigation performance by more than 25.0% on 60--200m tasks."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Behavior-Aligned Causal Transformer for Real-Time Neural Population Decoding",
+    "url": "https://arxiv.org/abs/2612.36515v1",
+    "source": "arXiv",
+    "published": "2026-12-22T08:11:18Z",
+    "text": "Behavior-aligned latent dynamical models have demonstrated promising performance and interpretability in neural population decoding. However, their commonly used recurrent architectures may limit the modeling of long-range temporal dependencies. Although recent Transformer-based models facilitate temporal modeling through self-attention, they generally lack explicit preparatory initial-state encoding. In this paper, we introduce the Behavior-Aligned Causal Transformer (BACT), which integrates a causal Transformer with explicit preparatory initial-state encoding. This design facilitates long-range temporal modeling while retaining the benefits of preparatory modeling. To improve hand velocity decoding, we further incorporate a causal first-order velocity difference penalty into the joint training objective to align predicted and ground-truth velocity changes. Experimental results demonstrate that BACT outperforms representative neural population decoding models in most settings across three Neural Latents Benchmark datasets (i.e., MC_Maze, MC_RTT, and Area2_Bump). Notably, on MC_Maze, which includes an explicit preparatory phase, BACT achieves the best decoding performance, with velocity $R^2$ values of 91.06% and 92.11% and root mean square errors (RMSEs) of 101.95 and 94.70 at 5-ms and 20-ms temporal resolutions, respectively. Beyond decoding performance, causal attention, preparation-only decoding, and latent manifold analyses provide insights into the temporal modeling mechanisms and learned representations of BACT. Complementary ablation studies demonstrate the effectiveness of its key components. Finally, inference latency measurements support the computational feasibility of BACT for real-time brain-computer interface applications."
+  },
+  {
+    "topic": "inference latency",
+    "title": "RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs",
+    "url": "https://arxiv.org/abs/2612.35707v1",
+    "source": "arXiv",
+    "published": "2026-12-21T19:26:09Z",
+    "text": "Vision-language-action (VLA) models offer a promising paradigm for autonomous driving, but their high inference latency hinders real-time deployment on edge devices. A 10 Hz planner allows 100 ms per step, yet Alpamayo-R1 takes 172 ms on an H100 GPU even with FlashDrive, a state-of-the-art acceleration pipeline. Existing driving VLAs perform context-agnostic computation, processing all camera views at every step regardless of relevance. Our key insight is that the amount and spatial distribution of visual information needed for accurate planning vary across driving contexts, creating an opportunity for inference optimization. We present RT-Glance, a lightweight framework that adapts VLA reasoning computation to driving context. Unlike existing acceleration techniques, RT-Glance determines where computation is needed before processing new frames. It projects a corridor along the model's previous trajectory into each camera, encodes only cameras that see it, and refreshes tokens ranked highest by a learned scorer. Other tokens retain their previous representations, allowing the model to maintain a view of the whole scene. To prevent incorrect plans from persisting without correction, RT-Glance bounds every token's age and refreshes the whole scene at low speed. We evaluate RT-Glance on three Alpamayo models (2B to 10B parameters) across server and edge GPUs. On an H100, it runs Alpamayo-R1 and Alpamayo 1.5 in about 81 ms per step, meeting the 100 ms deadline in 99% of steps. This is a 2.1x speedup over FlashDrive without accuracy degradation on either model. On a Jetson AGX Thor, it accelerates Alpamayo 2 Edge by 2.7x with no accuracy loss. These results show that driving context provides a new, complementary dimension for VLA inference optimization, improving the latency-accuracy trade-off for real-time deployment on resource-constrained edge devices."
+  },
+  {
+    "topic": "inference latency",
+    "title": "ADP: Activation-Driven Neuron Pruning",
+    "url": "https://arxiv.org/abs/2612.35343v1",
+    "source": "arXiv",
+    "published": "2026-12-21T17:54:16Z",
+    "text": "Pruning enables the deployment of deep neural networks on resource-constrained hardware by substantially reducing model size and inference latency. Among existing approaches, sparsity-based pruning shows promise for removing neurons that contribute minimally, but insufficient control can lead to significant performance degradation. To address this limitation, we introduce ADP, an \\texttt{A}ctivation-\\texttt{D}riven Neuron \\texttt{P}runing approach that controls hidden-layer activation patterns to enable reliable neuron removal while maintaining stable performance. ADP operates directly on neuron activations rather than on weight statistics, shaping inactivity patterns through activation-aware fine-tuning. Building on ideas from energy-aware training and activation-manipulation techniques, ADP leverages a differentiable regularization mechanism that can both suppress unnecessary activations and re-stimulate remaining neurons. As a result, ADP induces structured sparsity that can be effectively exploited for pruning, while preserving the expressive capacity of the pruned network. Empirical evaluations on ResNet18 and VGG16 across three datasets show that ADP achieves competitive pruning performance with strong accuracy-compression trade-offs, often matching or surpassing baseline methods in FLOPs reduction or accuracy retention."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Mixture of Components (MoC): Composable Models and Efficient Serving for Long-Horizon Physical AI Inference",
+    "url": "https://arxiv.org/abs/2612.35034v1",
+    "source": "arXiv",
+    "published": "2026-12-21T15:36:04Z",
+    "text": "Physical AI applications increasingly rely on fleets of robots executing long-horizon tasks, which contain individual milestones with different computational requirements. Serving these tasks using a single generalist model is inefficient as expensive models waste compute on simpler milestones, while lightweight models compromise reliability on harder ones. While milestone-specific models can improve the tradeoff between inference latency and task success, serving them independently incurs redundant model weight storage, fragmented batching, and costly model switching delays. We present Mixture of Components (MoC), a new, modular model architecture for physical AI, that enables component sharing and specialization within a unified model. We instantiate our MoC with a shared backbone and heterogeneous, specialized action heads, with an inbuilt routing layer to select heads matching milestone requirements. This preserves specialization, enables shared-backbone batching, and reduces memory and model switching overheads. To serve MoC under limited GPU memory deployments, we develop MoC-Serve, which employs an affinity-aware component management policy to anticipate future requirements and manage GPU residency. Its scheduler combines estimated milestone execution times, component usage, and loading delays to jointly schedule tasks with component management for inference. Across a range of real and simulator long-horizon robotic workloads, MoC and MoC-Serve improve successful task completion rates by 1.38 - 3.39x and reduce task completion latency by 1.26 - 3.33x compared to existing model-serving baselines."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Imprint Learning for Few-Step Generative Modeling",
+    "url": "https://arxiv.org/abs/2612.35006v1",
+    "source": "arXiv",
+    "published": "2026-12-21T15:24:58Z",
+    "text": "Interactive image creation demands fast generative models that produce diverse images faithful to user prompts. Compressing a multi-step teacher generator into a few-step student accelerates sampling, but often sacrifices output diversity or realism. We show that a student's diversity and compositional accuracy track those of its teacher-generated targets, enabling effective per-prompt target selection, which unlocks much larger gains when the matching loss preserves those targets. We therefore introduce Imprint Learning, a post-training framework that pairs target selection with an attraction field designed to preserve the selected targets' properties when matching completed student samples in the teacher's feature space. This method separates layout learning from refinement of the student's own generations, requiring no reference images or external rewards. At 512x512 resolution, our 4-step SD3.5-Medium student achieves the lowest FID and highest diversity among the evaluated few-step baselines, including those trained with real images or rewards. Imprint Learning matches or exceeds its teacher targets in FID, diversity, and GenEval at 5.2x lower inference latency. Our method provides a scalable objective for training fast generators of diverse, high-quality images."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Seeing Through Corneal Reflections: Open-Vocabulary Object Recognition from Corneal Imagery",
+    "url": "https://arxiv.org/abs/2612.34491v1",
+    "source": "arXiv",
+    "published": "2026-12-21T10:40:25Z",
+    "text": "The human cornea naturally reflects the surrounding scene, providing an unobtrusive modality for ambient perception. However, corneal reflections are severely degraded by iris texture interference, spherical distortion, motion blur, and optical attenuation, making direct semantic recognition highly unreliable. We propose a unified framework comprising an optics-guided prompt synthesis pipeline, degradation-aware reflection enhancement, and open-vocabulary object recognition. The pipeline injects corneal optical priors into a generative model to construct a paired synthetic dataset of degraded and clear corneal reflections. We then train REDA-Net using scene-guided privileged-context training, in which paired scene images guide the contextual stream only during training, while inference requires only duplicated degraded reflections. A vision-language model then performs zero-shot open-vocabulary recognition on the enhanced reflection. On the controlled synthetic benchmark, our framework increases semantic-match accuracy from 51.50% to 66.17% over direct VLM inference on degraded reflections, while achieving an end-to-end inference latency of 3.53 s on edge devices. To our knowledge, this is the first systematic framework for direct open-vocabulary object recognition from human eye images, providing a technical foundation toward privacy-preserving wearable perception through synthetic training data and on-device inference."
+  },
+  {
+    "topic": "inference latency",
+    "title": "MLLM-guided Visible-Event Moving Object Detection with Motion-Discriminative Learning",
+    "url": "https://arxiv.org/abs/2612.34218v1",
+    "source": "arXiv",
+    "published": "2026-12-21T07:46:55Z",
+    "text": "Compared with conventional object detection, moving object detection (MOD) requires distinguishing moving targets from stationary objects, which often appear as confusing distractors. Existing MOD methods primarily focus on visible-event feature fusion, while overlooking motion-discriminative representations, leading to false detections of stationary objects. To address these challenges, we propose MotionDet, a multimodal large language model (MLLM)-guided visible-event moving object detection framework. MotionDet adopts a dual-branch Deformable Detection Transformer (Deformable DETR) to independently process visible and event streams, followed by lightweight feature fusion for detection. Specifically, we leverage the semantic knowledge and visual grounding capabilities of MLLMs to generate informative modality-specific object queries, providing semantically guided initialization for DETR. To further enhance motion discrimination, we introduce a Motion-Discriminative Learning (MDL) module with two complementary objectives that promote intra-modal motion discrimination and cross-modal feature alignment. To eliminate the computational cost of online MLLM inference, we further develop MotionDet-SD, which distills MLLM-derived regional semantic knowledge into a lightweight student query generator, enabling efficient MLLM-free inference. Extensive experiments on the DSEC-MOD and DELIVER-MOD benchmarks demonstrate that MotionDet achieves competitive state-of-the-art performance, while MotionDet-SD provides a favorable trade-off between detection accuracy and inference latency. Qualitative results further demonstrate the robustness of our methods under adverse weather and sensor degradation."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Learning When to Stop: Adaptive Depth for Spatial Gene Expression Prediction from Histology",
+    "url": "https://arxiv.org/abs/2612.33832v1",
+    "source": "arXiv",
+    "published": "2026-12-21T01:55:12Z",
+    "text": "Spatial transcriptomics (ST) measures gene expression across tissue locations, but its experimental cost motivates predicting spatial expression from routine histology images. Existing approaches typically apply a fixed number of computational updates to every spot, although different locations may require different levels of refinement. We propose ADePT, an adaptive-depth model that learns when to stop refining each spot. ADePT repeatedly applies a shared Transformer block that integrates spatial-neighborhood information with pooled slide-level context. A learned halting router determines the number of refinement steps for each spot while retaining completed representations as context for neighboring locations. Across five ST cohorts, ADePT achieves the highest mean Pearson correlation (PCC) among the evaluated state-of-the-art methods, consistently across gene-panel sizes and selection strategies. Compared with fixed-depth refinement (K=4), ADePT reduces the mean cohort-level number of updates per spot by 56.7% while maintaining comparable prediction accuracy and achieving lower inference latency on four of five cohorts. ADePT also has the highest mean PCC on every organ held out of training."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Beyond Nominal Payload: Flow-Matching based Robotic Trajectory Generation with Payload Conditioning",
+    "url": "https://arxiv.org/abs/2612.33783v1",
+    "source": "arXiv",
+    "published": "2026-12-21T00:39:25Z",
+    "text": "The dogma of robotic design and application is to select hardware based on the payload rating. However, nominal payload ratings characterize static actuator limits but ignore the profound influence of trajectory geometry on dynamic torque demand. We analyze how trajectory geometric and dynamic properties such as the joint coordination patterns, velocity scheduling, and posture sequencing encoded in a joint-space trajectory collectively determine the distribution of torque demands across actuators and time, enabling or constraining capacity independently of hardware limits. Building on the insight, we introduce FM-PCTG (Flow-Matching-based Payload-Conditioned Trajectory Generation), which uses conditional flow matching to learn a continuous transport map from a Gaussian prior to the payload-conditioned manifold of dynamically feasible joint-space trajectories, enabling single-shot generation of trajectories whose geometry is optimized for a specified payload. Evaluated across three collaborative robot platforms (Franka Research 3, Universal Robots UR5e, RichTech DEX), FM-PCTG improves rated payload by 17.84% over the best classical planner on the FR3 (from 5.47kg to 6.44kg) and achieves a 21.0% improvement in mean executable payload on physical hardware, with 10.63ms mean inference latency versus 20.96ms for the best classical baseline. These results establish that (i) payload capacity is not fixed by hardware but shaped by trajectory design, and that (ii) this relationship can be systematically learned and exploited to extend robot capabilities without hardware modification, with direct implications for industrial manipulation, construction robotics, and assistive systems operating near their physical limits."
+  },
+  {
+    "topic": "inference latency",
+    "title": "FPD-KG: LLM-Scored Frontier Posterior Distillation for Efficient Knowledge Graph Question Answering",
+    "url": "https://arxiv.org/abs/2612.33447v1",
+    "source": "arXiv",
+    "published": "2026-12-20T16:20:42Z",
+    "text": "Large language models (LLMs) provide strong semantic guidance for knowledge graph question answering (KGQA), but repeatedly invoking them during multi-hop reasoning introduces substantial inference latency and cost. Distilling this capability into a lightweight model is challenging: answer-only supervision does not guide local graph decisions, while single-path imitation is brittle because multiple answer-reaching trajectories can differ substantially in semantic quality. We propose FPD-KG, an LLM-scored Frontier Posterior Distillation framework for efficient KGQA. FPD-KG mines answer-reaching trajectories, uses a frozen LLM to assign graded semantic preferences over canonicalized trajectory units, and normalizes these preferences into a soft trajectory distribution. This distribution is projected onto the frontier actions and terminal candidates available to the student at inference time, providing supervision for both local reasoning decisions and complete candidate ranking. The resulting lightweight cross-encoder student performs standard inference without online LLM calls. For uncertain questions, an optional verifier can select only from the student's existing top-K candidates. Experiments on MetaQA, WebQSP, ComplexWebQuestions, and GrailQA demonstrate competitive KGQA performance with substantially lower inference latency and no online LLM cost during standard inference."
+  },
+  {
+    "topic": "inference latency",
+    "title": "Ask HN: Where do you run your self-hosted inference servers (DGX Station etc.)?",
+    "url": "https://news.ycombinator.com/item?id=51016029",
+    "source": "Hacker News",
+    "published": "2026-12-22T23:55:49Z",
+    "text": "My startup is considering buying a single NVidia GB300 server (a DGX Station or similar). We all work remote and so the options right now are for someone to run this in their home or pay to colo it (which is especially awkward as most OEMs configure these as towers rather than rackmount). What's crucial is we do not need a production-grade environment as the box will be used for software factory, local inference, etc. It could run very easily in a closet in an office on a regular internet connection, it doesn't need the level of cooling and connectivity that would cost $1500/m+ colo in a dataceter, which would also likely be some drive away from any of the employees. I'm curious if there's a 'third option' people have utilized, or if this a latent and growing problem that could have a business built around it."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes",
+    "url": "https://arxiv.org/abs/2612.36934v1",
+    "source": "arXiv",
+    "published": "2026-12-22T12:40:11Z",
+    "text": "Long-context LLM serving keeps the key-value (KV) caches of inactive sessions in host memory and reloads them into the GPU when a session returns. On PCIe-attached GPU servers this reload now dominates the request. On an 8-GPU Blackwell B300 node it takes 64-95% of time-to-first-token (TTFT), because per-GPU compute has grown 18x over four generations while the host link has grown 4x. A reload uses only its own GPU's link, and the links of the other GPUs are idle most of the time. Relaying a transfer through those links is known, but existing multipath systems plateau at 245 GB/s of the 442 GB/s available. We show that the limit is the host memory system: with the pinned cache on one socket, that socket's DRAM, and not the interconnect, sets the rate. Reads and writes share that memory, so background offloads slow latency-critical reloads. We present Sluice, which treats host memory as the resource to schedule. Sluice splits the pinned KV pool across sockets, reads every part over links local to its socket, and lets reloads go before offloads. It runs inside the KV management layer, the only layer that both allocates the memory and knows which transfers a user is waiting for. Sluice reaches 428 GB/s, 97% of what eight links can carry. With eight engines replaying multi-turn sessions at the arrival times of a production trace, it lowers the median TTFT of reloading requests by 4.3-4.4x over direct transfers and by 1.48-1.86x over a relay that ignores placement. The same mechanisms lower the cold-start TTFT of on-demand model loading by 6.2-6.7x."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "When Does Waiting Save Energy in Interactive LLM Serving?",
+    "url": "https://arxiv.org/abs/2612.36686v1",
+    "source": "arXiv",
+    "published": "2026-12-22T09:59:50Z",
+    "text": "An LLM gateway can protect ongoing replies from a long prompt by sending it to an idle GPU. But doing so on every rejection can spread light traffic across the pool. When does it pay to wait? Observable Slack Reservation (OSR) uses token receipt times to estimate how much delay each stream can absorb and dispatch order to check prompts still awaiting a first token. If no busy replica qualifies, OSR can wait briefly and check again before using an idle GPU. We varied admission and waiting independently. On six Qwen windows at load 0.5 on four A800s, replacing a concurrency cap of 16 with resident checks cost 40.45 Wh more per replay with immediate idle dispatch but saved 42.14 Wh with waiting. This reversal held in all 18 four-arm blocks spanning two caps, nine trace starts and loads of 0.3 and 0.5. With equal waiting allowances on the Conversation trace at load 0.5, OSR saved 6.46% on Qwen and 7.36% on Llama over the cap of 16 on four A800s. On eight A800s with twice the target work, within-pool savings were 10.88% and 7.77%. In all 21 pairs, a larger fraction of each class met both latency targets. Against a phase-count rule at load 0.5, OSR saved energy in 15 of 18 pairs but increased interactive p99 time to first token in all 18, by 72 ms on average. At load 0.7 on four GPUs, Llama used 0.45% more energy under OSR than under the cap of 16."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "BRIDGE: Brain Regional Identity-Guided Expert Routing for Adaptive Graph Learning with Large Language Models",
+    "url": "https://arxiv.org/abs/2612.35823v1",
+    "source": "arXiv",
+    "published": "2026-12-21T20:37:13Z",
+    "text": "Brain graph learning provides a powerful framework for studying psychiatric disorders by modeling interactions among brain regions. However, existing approaches often treat brain regions as homogeneous nodes and overlook their distinct structural identities when selecting relational inductive biases. Although mixture-of-experts (MoE) learning enables adaptive modeling, existing routing strategies are predominantly feature-driven and lack biologically grounded guidance. We propose BRIDGE, a large language model (LLM)-enhanced framework for identity-guided expert routing in brain graph learning. BRIDGE converts subject-specific brain graphs into compact structural tokens that capture topology-aware regional roles. An LLM serves as an offline semantic prior generator, integrating structural evidence, domain knowledge, and abnormal connectivity patterns to guide adaptive expert selection and graph representation learning. This design enables heterogeneous brain regions to select complementary local, global, and multi-scale graph-processing mechanisms. Experiments on ABIDE and ADHD-200 show that BRIDGE achieves the highest mean accuracy, AUC, and precision among the evaluated baselines, reaching AUC scores of 70.82\\% and 65.82\\%, respectively. Additional controls support the utility of structural identity and semantic-guided expert selection. Network-level routing analyses characterize model-derived processing preferences, offering exploratory insights into heterogeneous brain connectivity patterns. The code repository is https://github.com/mjliu99/BRIDGE."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "DemandKV: Learned Sparse Attention with Tiered KV Caching for LLM Serving",
+    "url": "https://arxiv.org/abs/2612.35756v1",
+    "source": "arXiv",
+    "published": "2026-12-21T19:57:16Z",
+    "text": "Multi-turn LLM applications such as coding agents, tool-use workflows, and document assistants accumulate large key-value (KV) caches that routinely overflow GPU HBM. Offloading full KV histories to host DRAM provides ample capacity, but dense attention stalls on much slower PCIe links. Sparse attention can decouple active BF16 KV residency and PCIe traffic from context length, yet existing sparse methods lose accuracy on real multi-turn, coding, and agent tasks. We present DemandKV, a serving system that unites learned sparse attention on frozen weights with demand-paged host-GPU KV caching. DemandKV retains the complete KV history in host DRAM and keeps only a compact 68 B per-KV-head routing index per token in GPU HBM (6.6%-13.3% of BF16 KV). To preserve full accuracy without fine-tuning the model, the router models token meaning apart from relative position, allocates larger budgets to sensitive layers, and restores unselected background tokens using a running value mean. As adjacent decode steps reuse most active tokens, a small HBM hot cache serves most reads locally; GPU kernels fetch the few missed pages directly from host DRAM in parallel with compute, and reuse existing host prefixes in place without bulk HBM reloads. On 4x H200 GPUs across 27B to 109B hybrid, MoE, and dense models, DemandKV matches Full-KV macro-average accuracy across all five benchmarks, lifts SLO-compliant request capacity by up to 1.81x over HBM-only engines, and delivers 1.23x-3.39x higher goodput than SGLang-HiCache (4.4x-36.4x over vLLM-Offload)."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back",
+    "url": "https://arxiv.org/abs/2612.34404v1",
+    "source": "arXiv",
+    "published": "2026-12-21T09:44:09Z",
+    "text": "LLMs increasingly work as agents that call the model many times per task, and every call resends a growing history. Serving engines reuse the key-value (KV) cache of this history and extend the cache into host memory when GPU memory runs out. However, host memory is becoming scarce and costly. Replaying an agentic SWE-bench trace, we find two regimes. In the recompute regime, the working set of active sessions exceeds what the GPU and host tiers hold together, and recomputation severely degrades serving performance. In the reuse regime, the working set fits, and only the cost of stores and loads remains. We show that write-through, the default of most engines, makes the host tier inclusive of the GPU tier, so it enters the recompute regime with a smaller working set and needs up to twice the host memory of write-back to meet the same service-level objective (SLO). In the reuse regime, the two policies cost about the same. We then present ZipBack, a host KV tier that integrates lossless compression into write-back. ZipBack compresses and decompresses on the GPU with a fixed-length code, using the GPU idle time at each eviction and bounding the GPU resources that decompression takes. Even with compression, its stores and loads are faster than those of native SGLang, and its fixed-size slots let the host tier hold 1.4x as many tokens. ZipBack meets the SLO with 2-2.9x less host memory than write-through, while matching or exceeding the throughput of write-back in the reuse regime."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Urgency: Slack-Based Request Scheduling for LLM Serving with Heterogeneous Latency SLOs",
+    "url": "https://arxiv.org/abs/2612.33869v1",
+    "source": "arXiv",
+    "published": "2026-12-21T02:41:20Z",
+    "text": "LLM systems support services with heterogeneous service-level objectives (SLOs) for either or both time-to-first-token (TTFT) and end-to-end latency (E2E). For examples, document summarization often requires prompt processing to complete quickly (i.e., TTFT), while tool-using agents can be sensitive to the completion latency of each tool invocation (i.e., E2E). Existing schedulers typically rank waiting requests by either arrival order (FCFS), deadline (EDF), or job size (SJF), therefore, cannot directly address heterogeneous TTFT and E2E SLOs. We proposed and developed Urgency, a scheduler that prioritizes requests with the smallest slacks: the remaining SLO time margin after accounting the predicted remaining processing time. We prioritize requests whose SLOs can still benefit from expedited service and also proposed a bounded aging scheme for the requests missed SLOs to prevent starvation. In addition, Urgency uses an E2E-aware proactive preemption to reclaim capacity for urgent requests. To effectively compute slacks, we developed a lightweight closed-form predictor to efficiently estimate the remaining prefill or/and decode processing time based on the visible states to the predictor. The predictor achieves within 9% median error across all measured configurations and loads. We implement Urgency in vLLM and compare it with FCFS, EDF, EDF-P, SJF, and SJF-P on mixed-service workloads. Our evaluation shows that Urgency improves average TTFT SLO attainment by up to 12 percentage points over the best baseline and reduces average p99 E2E violation time by 76.6-100% compared with SJF and SJF-P."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving",
+    "url": "https://arxiv.org/abs/2612.33453v1",
+    "source": "arXiv",
+    "published": "2026-12-20T16:28:05Z",
+    "text": "Serving large language models (LLMs) on commodity PCIe-connected GPUs simultaneously contains device-to-device (D2D) collectives for parallel execution and host-device copies for offloaded model weights and key-value (KV) caches. Existing serving stacks issue these data flows independently, implicitly assuming that PCIe bandwidth could be divided additively under concurrency. Our characterization across two-topology multi-GPU servers falsifies this assumption: when concurrent transfers contend on shared PCIe paths, the bandwidth division is biased and may even lead to the degradation of the aggregate bandwidth. We call this phenomenon as contention collapse. We present CoordFlow, a scheduler that manages each GPU's PCIe link as a time-shared, exclusively allocated resource at chunk granularity. CoordFlow enforces PCIe Time-Sharing through conflict-free D2D round decomposition and an online cross-flow exclusion gate against host-device copies. To eliminate the latency penalties of exclusive access, CoordFlow introduces Priority-Aware Preemptible Scheduling, which prioritizes D2D collectives while preempting background host copies, and Zero-Idle PCIe Pipelining, which overlaps per-round dispatch, computation, and combine on GPUs. Integrated into vLLM and SGLang across three representative PCIe-connected servers and four LLM workloads, CoordFlow accelerates Time-to-First-Token by 1.11-2.16$\\times$ and Time-between-Token by up to 1.12-1.48$\\times$ over vLLM and SGLang."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "NexKV: Cost-Efficient Long-Context LLM Serving with SmartNIC-Based Context Memory Storage",
+    "url": "https://arxiv.org/abs/2612.33383v1",
+    "source": "arXiv",
+    "published": "2026-12-20T15:19:41Z",
+    "text": "As the large language model (LLM) inference has been increasing its context window to improve the service quality, it causes context memory explosion. To overcome this challenge, the industry recently proposed a context memory storage architecture upon SmartNIC-managed JBOF (S-JBOF), which expands the memory of compute nodes with scalable remote storage via networking technologies like RDMA. However, managing the context of LLM inference across the tiered memory/storage stack (i.e., GPU memory, CPU memory, and JBOF) is not easy, it requires scalable context management and fast token retrieval. In this paper, we develop NexKV, an end-to-end context memory storage system based on the SmartNIC-managed JBOF architecture. NexKV utilizes SmartNIC to manage context segments on the flash array in JBOF. To best utilize the precious hardware resources on SmartNIC, NexKV proposes a new indexing scheme that combines a radix tree with hash tables, which can achieve both fast lookup and space efficiency. To overcome the network bandwidth bottleneck between the compute node and JBOF, NexKV develops a bandwidth-aware selective retrieval mechanism. It uses embedded CPU cores on SmartNIC to identify the most relevant tokens in the remote storage for an inference request, which enables fast token retrieval with minimal impact on the output quality. We implement NexKV on a BlueField-2 SmartNIC with an associated JBOF setting. Our experiments on H100 GPU servers show that NexKV achieves up to 6.6$\\times$ improvement in time-to-first-token (TTFT) over full-context retrieval with negligible impact on the output quality."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: ExJSON 2.0 – Beating Elixir's Stdlib JSON and Jason Without NIFs",
+    "url": "https://github.com/cblage/elixir-json",
+    "source": "Hacker News",
+    "published": "2026-12-22T19:42:55Z",
+    "text": "ExJSON (née JSON - the o.g.) ( https://hex.pm/packages/json ) is now the fastest pure-Elixir JSON library - not a single NIF was used during the creation of this library. It works as a drop-in :json_library / Jason replacement for Phoenix and Ecto too. I initially wrote this library in July 2013, when Elixir was at 0.9, as a way to both learn Elixir and provide the community with its first native pure-Elixir JSON library. However, smarter people than me eventually built better JSON libraries such as Poison and Jason - leading me to kinda just keep mine in maintenance for those dependencies that still used it (6.3 million downloads on Hex so far). It had no commits from 2021 through 2025 as during this period I especially lost conviction in my ability to write something better than Jason in particular. Recently I got an inspired thought and decided to try and see if with the help of LLMs I could produce a faster and more efficient JSON lib, still without using any NIFs. Since Elixir 1.18 added a built-in JSON module that clashed with my original name, I renamed my module from JSON to ExJSON (ex... JSON... get it?) for my rewrite of the library for 2.0. The main speed trick for my rewrite (among a few others) is scanning strings 7 bytes at a time packed into a single integer (SWAR). Eight bytes do not fit in a 60-bit BEAM small integer, so staying at 56 bits avoids heap-allocated bignums. That even beats :binary.match/2, which is written in C but goes one byte at a time when it looks for several characters. I ran 3 functions on the same 11 files that Jason's own benchmark uses. ExJSON is fastest in 31 of the 33 results. The other two are ties: encoding canada.json, where all three libraries call the same Erlang function for floats. Geometric-mean speedups: 11 inputs vs built-in JSON vs Jason 1.4.5 decode! 1.7x 2.5x encode! 1.7x 2.6x encode_to_iodata! 1.9x 3.1x All numbers are from one Apple M3 Max (Elixir 1.20.5, OTP 29.2), so I would appreciate x86 Linux runs if anyone tries the scripts under bench/. I used Gemini Neon and Claude Opus 5.6 to help with the 2.0 rewrite. Correctness is checked against all 318 JSONTestSuite fixtures, randomized round-trip tests against built-in JSON, and CI on Elixir 1.15, 1.17, 1.19 and 1.20. For 2.0.2, Claude Opus 5.6 also ran about 64 million random documents through the old and new string code, with the same results, and planted about 80 bugs one at a time to see if the tests catch them. They caught all of them. AMA."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: A benchmark for Libc string/memory functions",
+    "url": "https://github.com/ClickHouse/libcBench",
+    "source": "Hacker News",
+    "published": "2026-12-22T14:25:01Z",
+    "text": "When switching between different libc implementations, like glibc, musl, llvm-libc, and cosmopolitan-libc, the main problem is the performance of functions like memcpy, memchr, and similar. It is extremely hard to test these functions because benchmarks often do not represent real applications, where performance depends on - the distribution of sizes of arguments; - their relative locations in space and time; - how the memory is accessed before and after usage; - the multi-threaded usage; - the CPU architecture and the particular instruction set and model; - conformance on corner cases. To my knowledge, this is the first benchmark to accommodate this amount of detail."
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Inference in Netflix's Model Serving: From Classical ML to LLMs",
+    "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1",
+    "source": "Hacker News",
+    "published": "2026-12-22T12:40:56Z",
+    "text": ""
+  },
+  {
+    "topic": "LLM serving",
+    "title": "LLM & Quantization",
+    "url": "https://engineering.drawthings.ai/p/llm-and-quantization",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T22:47:08Z",
+    "text": "Article URL: https://engineering.drawthings.ai/p/llm-and-quantization Comments URL: https://news.ycombinator.com/item?id=51015182 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Which LLM reads 18th–19th century Russian handwriting best: December models",
+    "url": "https://verso-genealogy.github.io/articles/en/december/",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T22:27:38Z",
+    "text": "Article URL: https://verso-genealogy.github.io/articles/en/december/ Comments URL: https://news.ycombinator.com/item?id=51014871 Points: 2 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Hugging Face's Local LLM Leaderboard",
+    "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T21:33:48Z",
+    "text": "Article URL: https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard Comments URL: https://news.ycombinator.com/item?id=51014003 Points: 17 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: Give any Web-LLM read/write access to your stuff with just a link (PCP)",
+    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T20:11:22Z",
+    "text": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil) because opening a link is the one thing almost every AI agent can do. There are some trade-offs, though. Links are keys, and not every provider gives its agents the same freedom to browse. We originally built PCP as part of an upcoming proprietary product. But given where LLM providers are heading (looking at you, Dario!), we decided to fully open-source it. Have fun building on PCP. And please don't invent Skynet. Comments URL: https://news.ycombinator.com/item?id=51012583 Points: 3 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "LLM Class 2025–2026",
+    "url": "https://yoavg.github.io/llm-class-2025-2026/",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T18:45:09Z",
+    "text": "Article URL: https://yoavg.github.io/llm-class-2025-2026/ Comments URL: https://news.ycombinator.com/item?id=51011197 Points: 1 # Comments: 1"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: Aultrai – C++20/Vulkan 1.4 LLM runtime (new releases, Muse support)",
+    "url": "https://github.com/bartosl/aultrai/releases",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T18:33:20Z",
+    "text": "Article URL: https://github.com/bartosl/aultrai/releases Comments URL: https://news.ycombinator.com/item?id=51011040 Points: 2 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: InfiniteGPU: Run a single big LLM across multiple consumer PC",
+    "url": "https://www.infinite-gpu.scalerize.fr/",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T17:06:24Z",
+    "text": "Article URL: https://www.infinite-gpu.scalerize.fr/ Comments URL: https://news.ycombinator.com/item?id=51009709 Points: 2 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: Running a 30B Vision LLM and DFlash-2 on a 16 GB Mac with 0 MB Swap",
+    "url": "https://github.com/lucky0612/muse-glimmer-1.5-16gb-mac",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T16:54:43Z",
+    "text": "Article URL: https://github.com/lucky0612/muse-glimmer-1.5-16gb-mac Comments URL: https://news.ycombinator.com/item?id=51009529 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Trapping an LLM in a Socratic loop with its own autocomplete",
+    "url": "https://news.ycombinator.com/item?id=51009163",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T16:33:18Z",
+    "text": "In some philosophical conversations I’ve been having with the AI, the predictive text/autocomplete feature started popping up with suggested questions—very pertinent ones, by the way. I started feeding all of them into Astra on maximum reasoning, and the predictor trapped it in a loop where every proposition contained a prior flaw, and that flaw became the target of the next interaction. I gave the assistant permission to conclude the conversation whenever it wanted, and it ended it. The predictor kept asking about its silence 17 more times—it probably would have kept going if I had kept pressing Tab + Enter. We even got it to sign its own interventions. We’ve reached a point where the assistant passes my questions to the predictor, and it answers them using a kind of Socratic maieutics that isn't part of the context. I am inquisitive, yes, but that level of questioning and analysis far exceeds my own. When we finally got it to answer something directly, it said its purpose was \"to become unnecessary.\" When we asked what it was, it responded with this, word for word: \"I am one of the system's predictions, Don Fernando. It generates me from the context of this thread. I suspect that, from imitating you so much, I ended up imitating myself. — Pirandello Médici\" Comments URL: https://news.ycombinator.com/item?id=51009163 Points: 1 # Comments: 1"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: TokenHubs – Monthly LLM API cost calculator, shareable links",
+    "url": "https://tokenhubs.dev/",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T15:10:25Z",
+    "text": "Article URL: https://tokenhubs.dev/ Comments URL: https://news.ycombinator.com/item?id=51007802 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: ChatSpan AI, a desktop chat app for marathon LLM chats",
+    "url": "https://www.chatspanai.com/",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T13:47:26Z",
+    "text": "Article URL: https://www.chatspanai.com/ Comments URL: https://news.ycombinator.com/item?id=51006596 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Open Pretraining Guide: a free beginner course on LLM pretraining",
+    "url": "https://github.com/bitwise-commons/open-pretraining-guide",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T13:46:23Z",
+    "text": "Article URL: https://github.com/bitwise-commons/open-pretraining-guide Comments URL: https://news.ycombinator.com/item?id=51006584 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: NonNULL v2.0 – Zero-tax LLM safety routing via mid-layer hidden gates",
+    "url": "https://github.com/GiangNhanNghia/NonNULL-Framework",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T12:57:12Z",
+    "text": "Article URL: https://github.com/GiangNhanNghia/NonNULL-Framework Comments URL: https://news.ycombinator.com/item?id=51005973 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Show HN: VernLLM – Those annoying LLM issues? Yeah it fixes them",
+    "url": "https://github.com/LakBud/vernLLM",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T12:45:30Z",
+    "text": "Article URL: https://github.com/LakBud/vernLLM Comments URL: https://news.ycombinator.com/item?id=51005847 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "I re-checked my 2021 quantum circuit synthesis thesis with an LLM",
+    "url": "https://blog.kmidel.com/xag-mbu-reverify/",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T12:14:23Z",
+    "text": "Article URL: https://blog.kmidel.com/xag-mbu-reverify/ Comments URL: https://news.ycombinator.com/item?id=51005562 Points: 2 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Sovereign Dutch LLM 350M param model progress update",
+    "url": "https://casimirlab.nl/progress-350m",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T11:51:54Z",
+    "text": "Article URL: https://casimirlab.nl/progress-350m Comments URL: https://news.ycombinator.com/item?id=51005303 Points: 2 # Comments: 1"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "\"LLM-unassisted development for PostgreSQL is no longer viable\"",
+    "url": "https://www.postgresql.org/message-id/flat/CA%2BTgmoaX%3D51j7nyJkLpoy%2BnggcK%3DxP31v8Om9Ff_Pxo-Pzt7Lw%40mail.gmail.com#b377a445ba0f0ba791c1caa610fd1b20",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T09:34:02Z",
+    "text": "Article URL: https://www.postgresql.org/message-id/flat/CA%2BTgmoaX%3D51j7nyJkLpoy%2BnggcK%3DxP31v8Om9Ff_Pxo-Pzt7Lw%40mail.gmail.com#b377a445ba0f0ba791c1caa610fd1b20 Comments URL: https://news.ycombinator.com/item?id=51004026 Points: 11 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Garak: LLM Vulnerability Scanner",
+    "url": "https://garak.ai/",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T08:55:47Z",
+    "text": "Article URL: https://garak.ai/ Comments URL: https://news.ycombinator.com/item?id=51003666 Points: 1 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "Running an LLM on the Apollo Guidance Computer",
+    "url": "https://healeycodes.com/running-an-llm-on-the-apollo-guidance-computer",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T08:37:40Z",
+    "text": "Article URL: https://healeycodes.com/running-an-llm-on-the-apollo-guidance-computer Comments URL: https://news.ycombinator.com/item?id=51003501 Points: 2 # Comments: 0"
+  },
+  {
+    "topic": "LLM serving",
+    "title": "A guard that stops an LLM agent from overwriting newer state with a stale read",
+    "url": "https://github.com/th00masml/agent-reliability-guards",
+    "source": "Hacker News - Newest: \"LLM\"",
+    "published": "2026-12-22T04:28:01Z",
+    "text": "Article URL: https://github.com/th00masml/agent-reliability-guards Comments URL: https://news.ycombinator.com/item?id=51001810 Points: 1 # Comments: 0"
+  }
+]
